@@ -517,6 +517,7 @@ gm.post_script_hook(gm.constants.ui_options_draw_tooltip, function(self, other, 
     if self.menu_level ~= 2 then return end
     
     local scroll = gm.ui_get_element_value("options_scroll")
+    local scrollbar = gm._ui_get_element_state("options_scroll")
     local style = gm.variable_global_get("_ui_style_default")
     local shared_state = gm.variable_global_get("_ui_shared_state")
 
@@ -539,7 +540,7 @@ gm.post_script_hook(gm.constants.ui_options_draw_tooltip, function(self, other, 
     local options = self.menu_pages[3].options
 
     -- hide draws outside of the options
-    gm.ui_draw_clip_set(opt_x_start + 2, opt_y_start + 8, opt_width_margin + 2, opt_height_total - 16)
+    gm.ui_draw_clip_set(opt_x_start + 2, opt_y_start + 8, opt_width_margin + 4, opt_height_total - 16)
     for i = 1, #options do
         local option_y = y + opt_y
         local opt = options[i]
@@ -547,7 +548,23 @@ gm.post_script_hook(gm.constants.ui_options_draw_tooltip, function(self, other, 
         
         -- draw header button
         if t == 3 then
-            local value = gm.ui_button_sprite(opt_x_start + 60, option_y + 2, sUIModOptionsButtonHeader.value, 0, nil, style)
+            local start_x = opt_x_start + 10
+
+            if scrollbar.selected_time ~= SELECTED_TIME then
+                SELECTED_TIME = scrollbar.selected_time
+                SCROLLBAR_FRAMES = 0
+            else
+                SCROLLBAR_FRAMES = (SCROLLBAR_FRAMES or 0) + 1
+            end
+
+            if SCROLLBAR_FRAMES < 10 then
+                start_x = start_x + 50
+            end
+
+            local value = gm.ui_button_sprite(start_x, option_y + 2, sUIModOptionsButtonHeader.value, 0, nil, style)
+            if value == -1 then
+                gm.draw_line_width_colour(opt_width_margin + 2, option_y - opt_y_start - 6, opt_width_margin + 4, option_y - opt_y_start + 68, 1, 15463569, 15463569)
+            end
             
             if value ~= opt.title_trimmed then
                 opt.title_trimmed = value
