@@ -1,3 +1,9 @@
+### v0.1.62
+- ModOptions :
+    - Fix header hover overlay not aligning properly depending on the scrollbar state
+    - Reimplement hover overlay's style to look more like the other hover overlays
+- Actorskill : Remove debug print from `reset_cooldown`
+
 ### v0.1.61
 - MonsterCard : 
     - Add `set_object`

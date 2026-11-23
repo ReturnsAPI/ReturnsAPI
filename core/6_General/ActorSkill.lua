@@ -98,8 +98,6 @@ methods_actorskill = {
     a stock if the Skill's `auto_restock` is `true`.
     ]]
     reset_cooldown = function(self)
-        Util.print(metatable_struct.__index(self, "reset_cooldown"))
-
         metatable_struct.__index(self, "reset_cooldown")
         ()
     end,
