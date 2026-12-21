@@ -1,3 +1,6 @@
+### v0.1.63
+- Instance : `get_data` : Add an error log covering an edge case where changing the data of a non existant instance can affect data of an instance that gets spawned in later
+
 ### v0.1.62
 - ModOptions :
     - Fix header hover overlay not aligning properly depending on the scrollbar state

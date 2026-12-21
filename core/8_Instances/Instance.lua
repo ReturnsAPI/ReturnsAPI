@@ -228,6 +228,7 @@ It is automatically deleted upon the instance's destruction.
 ]]
 Instance.get_data = function(instance, subtable, namespace, namespace_is_specified)
     local id = Instance.wrap(instance).id
+    if not Instance.exists(instance) then log.error("Instance.get_data: Instance does not exist", 2) end
     if id < 100000 then log.error("Instance.get_data: Instance does not exist", 2) end
     
     subtable = subtable or "__main"
