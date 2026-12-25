@@ -583,6 +583,7 @@ methods_actor = {
         -- Funny stuff happens if this is exceeded
         local current   = self:buff_count(buff)
         local max_stack = Buff.wrap(buff).max_stack
+        if max_stack < 0 then max_stack = math.huge end
         count = math.clamp(math.floor(count or 1), 0, max_stack - current)
 
         gm.apply_buff(self.value, buff, duration, count)
