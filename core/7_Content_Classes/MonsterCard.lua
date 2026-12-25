@@ -174,7 +174,7 @@ Util.table_append(methods_content_class["MonsterCard"], {
 
 
     --@instance
-    --@param    dissonance_type | number    | The `MonsterCard.DissonanceType` to set the card to.
+    --@param    dissonance_type | number    | The @link {`MonsterCard.DissonanceType` | MonsterCard#DissonanceType} to set the card to.
     --[[
     Adds the monster card to the corresponding dissonance list.
     ]]
